@@ -113,13 +113,16 @@
     }
 
     var kids = parseInt(state.kids || '1', 10);
-    var padPool = (lang === 'en') ? ['animals-en', 'letters-en', 'numbers-en'] : g.ar;
+    var padPool = (lang === 'en') ? ['animals-en', 'letters-en', 'numbers-en']
+      : g.ar.concat(['colors-ar', 'numbers-ar', 'shapes-ar']);
     function pad() {
       var extra = padPool.filter(function (k) { return keys.indexOf(k) === -1; })[0];
       if (extra) keys.push(extra);
     }
+    var before = keys.length;
     if (kids >= 2 && keys.length < 2) pad();
     if (kids >= 3 && keys.length < 3) pad();
+    if (keys.length > before) note += (note ? ' ' : '') + 'وزوّدنا كتاب تاني عشان عندك أكتر من طفل.';
     return { keys: keys, note: note };
   }
 
@@ -144,7 +147,7 @@
     var html = '';
     html += '<div class="fd-res-head"><p class="fd-res-title">الأنسب ليك: ' +
       (keys.length === 1 ? 'كتاب واحد' : keys.length + ' كتب') + '</p>' +
-      '<span class="fd-save">' + (money.saving > 0 ? 'وفّرت ' + money.saving + ' جنيه' : '') + '</span></div>';
+      (money.saving > 0 ? '<span class="fd-save">وفّرت ' + money.saving + ' جنيه</span>' : '') + '</div>';
     html += '<p class="fd-res-why">' + g.why + (picked.note ? ' ' + picked.note : '') + '</p>';
     html += '<div class="fd-books">';
     keys.forEach(function (k) {
