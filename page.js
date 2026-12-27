@@ -405,7 +405,7 @@ export default function startPage() {
       if (btn) btn.textContent = on ? '✓ مضاف' : 'أضف';
     }
     if (cartBar) {
-      var show = st.n > 0 && !document.body.classList.contains('detail-open') && !document.body.classList.contains('tab-done');
+      var show = st.n > 0 && !document.body.classList.contains('detail-open') && !document.body.classList.contains('tab-done') && !document.body.classList.contains('tab-order');
       cartBar.hidden = !show;
       document.body.classList.toggle('has-cart', show);
       if (cartBarN) cartBarN.textContent = String(st.n);
