@@ -283,9 +283,9 @@ body.tab-done #done{display:block!important}
 [hidden]{display:none!important}
 
 /* إصلاح خطوات «إزاي تطلب» — النص كان أبيض على كارت أبيض */
-#how li{background:transparent!important;border:0!important;padding:0 0 18px!important}
-#how h3{color:#fff!important;font-size:15px!important;margin:0 0 4px!important}
-#how p{color:rgba(255,255,255,.78)!important;font-size:13px!important;line-height:1.6!important;margin:0!important}
+#how li{background:transparent!important;border:0!important;padding:0!important}
+#how h3{color:#fff!important;font-size:16px!important;line-height:1.45!important;margin:0!important}
+#how p{color:rgba(255,255,255,.78)!important;font-size:15px!important;line-height:1.75!important;margin:2px 0 0!important}
 #how .step-dot{background:var(--gold)!important;color:var(--navy)!important}
 
 .order-wa{display:flex;justify-content:center;margin:14px 0 0;width:100%}
@@ -307,6 +307,20 @@ body.tab-done #done{display:block!important}
 .pay-step strong{color:var(--navy);font-weight:800}
 .cover-img{position:relative;overflow:hidden}
 .cover-img>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.section[id],section[id]{scroll-margin-top:86px}
+
+/* ===== شريط سفلي ثابت ===== */
+.cart-bar{position:fixed!important;inset-inline:0;left:0;right:0;bottom:0;z-index:80;margin:0!important;border-radius:0!important;padding:10px 14px calc(10px + env(safe-area-inset-bottom))!important;background:rgba(24,36,79,.98)}
+body.has-cart{padding-bottom:88px}
+body.detail-open{padding-bottom:0}
+.cart-bar-btn{white-space:nowrap}
+/* ===== قائمة الاختيار المكرّرة ===== */
+.pick-list{display:none!important}
+/* ===== وعد التسليم ===== */
+.deliv-line{margin:8px 0 0;font-size:13.5px;font-weight:700;color:#2F6B3C}
+
+body.is-embedded .cart-bar{position:relative!important;inset:auto!important;left:auto;right:auto;bottom:auto;border-radius:26px!important;margin:14px 0 0!important;padding:12px 14px!important;box-shadow:0 10px 24px -16px rgba(22,35,63,.6)}
+body.is-embedded.has-cart{padding-bottom:0}
 </style>
 <style>/* حكاية وشطارة — صفحة الكتب */
 :root{
@@ -687,27 +701,36 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .how{background:var(--navy);color:#fff}
 .how .eyebrow{color:var(--gold-2)}
 .how h2{color:#fff}
-.steps{display:grid;gap:18px;margin-top:22px;counter-reset:step}
-.step{position:relative;padding-inline-start:56px}
+.how-steps{display:grid;gap:22px;margin:22px 0 0;padding:0 16px;list-style:none;counter-reset:step}
+.step{
+  position:relative;display:grid;grid-template-columns:28px minmax(0,1fr);
+  column-gap:12px;row-gap:4px;align-items:start;padding:0;margin:0;
+  white-space:normal;overflow:visible;text-overflow:clip;
+}
 .step::before{
-  content:"";position:absolute;inset-inline-start:19px;top:38px;bottom:-20px;width:2px;
-  background:linear-gradient(180deg,rgba(232,169,60,.55),rgba(232,169,60,.08));
+  content:"";position:absolute;inset-inline-start:13px;top:30px;bottom:-24px;width:2px;
+  background:linear-gradient(180deg,rgba(232,169,60,.55),rgba(232,169,60,.08));z-index:0;
 }
 .step:last-child::before{display:none}
 .step-dot{
-  position:absolute;inset-inline-start:0;top:0;display:grid;place-items:center;
-  width:40px;height:40px;border-radius:50%;background:rgba(232,169,60,.16);
+  grid-column:1;grid-row:1;z-index:1;display:grid;place-items:center;
+  width:28px;height:28px;border-radius:50%;background:rgba(232,169,60,.16);
   border:1px solid rgba(232,169,60,.5);color:var(--gold-2);
-  font-family:var(--head);font-weight:700;font-size:17px;
+  font-family:var(--head);font-weight:700;font-size:14px;line-height:1;
 }
-.step h3{color:#fff;font-size:18.5px}
-.step p{color:rgba(255,255,255,.7);font-size:14.5px;margin-top:3px}
+.step h3{grid-column:2;grid-row:1;color:#fff;font-size:16px;line-height:1.45;margin:0}
+.step p{
+  grid-column:2;grid-row:2;color:rgba(255,255,255,.75);font-size:15px;line-height:1.75;
+  margin:2px 0 0;white-space:normal;overflow:visible;text-overflow:clip;word-break:break-word;
+}
 @media (min-width:860px){
-  .steps{grid-template-columns:repeat(4,1fr);gap:24px}
-  .step{padding-inline-start:0;padding-top:56px}
-  .step::before{inset-inline-start:52px;top:20px;bottom:auto;width:auto;height:2px;left:0;right:0}
+  .how-steps{grid-template-columns:repeat(4,1fr);gap:24px}
+  .step{grid-template-columns:1fr;grid-template-rows:auto auto auto;row-gap:8px}
+  .step::before{inset-inline-start:38px;top:14px;bottom:auto;width:auto;height:2px;left:44px;right:-24px}
   .step:last-child::before{display:none}
-  .step-dot{inset-inline-start:0;top:0}
+  .step-dot{grid-column:1;grid-row:1}
+  .step h3{grid-column:1;grid-row:2}
+  .step p{grid-column:1;grid-row:3}
 }
 
 /* ---------- faq ---------- */
@@ -1187,10 +1210,10 @@ body{background:linear-gradient(180deg,#FDF7E9 0%,#FBF4E5 38%,#F8EEDA 100%)}
 /* لمسات لونية — أزرار وخطوات */
 .btn-primary{background:var(--gold);color:#1B2544;box-shadow:0 14px 26px -14px rgba(247,194,68,.95)}
 .btn-primary:hover{background:var(--gold-2)}
-.steps .step:nth-child(1) .step-dot{background:var(--coral)}
-.steps .step:nth-child(2) .step-dot{background:var(--blue)}
-.steps .step:nth-child(3) .step-dot{background:var(--gold);color:#1B2544}
-.steps .step:nth-child(4) .step-dot{background:var(--green)}
+.how-steps .step:nth-child(1) .step-dot{background:var(--coral)}
+.how-steps .step:nth-child(2) .step-dot{background:var(--blue)}
+.how-steps .step:nth-child(3) .step-dot{background:var(--gold);color:#1B2544}
+.how-steps .step:nth-child(4) .step-dot{background:var(--green)}
 
 .buy-step:nth-child(1) .buy-num{background:var(--coral)}
 .buy-step:nth-child(2) .buy-num{background:var(--blue)}
@@ -1224,7 +1247,7 @@ body{background:linear-gradient(180deg,#FDF7E9 0%,#FBF4E5 38%,#F8EEDA 100%)}
 body.detail-open .book-detail{display:block}
 .detail-wrap{max-width:560px;margin:0 auto;padding:0 16px}
 .detail-back{display:inline-flex;align-items:center;gap:8px;background:var(--paper);border:1px solid rgba(24,36,79,.16);border-radius:999px;padding:10px 18px;font-family:var(--body);font-size:15px;font-weight:700;color:var(--navy);box-shadow:var(--shadow-sm);cursor:pointer;margin-bottom:18px}
-.detail-cover{max-width:300px;margin:0 auto 18px}
+.detail-cover{width:calc((100% - 10px)/2 - 22px);max-width:none;margin:0 auto 18px}
 .detail-cover .cover-img{border-radius:22px}
 .detail-title{font-family:var(--head);font-size:23px;line-height:1.35;color:var(--navy);margin:0 0 10px;text-align:center}
 .detail-price{font-family:var(--head);font-size:20px;color:var(--navy);margin-bottom:8px;text-align:center}
@@ -1363,7 +1386,8 @@ body.detail-open .book-detail .chips{display:flex!important;flex-wrap:wrap;gap:8
       <div class="mini-head">
         <p class="mini-title">حكاية وشطارة</p>
         <p class="books-line">كتب تلوين وأنشطة عربية وإنجليزية — من ٦٠ جنيه</p>
-        <p class="trust-line-thin">✓ ضمان استرداد · ✓ تسليم في خلال ساعة · ✓ دفع فودافون كاش أو إنستاباي</p>
+        <p class="deliv-line">التسليم على إيميلك خلال ساعة من تأكيد التحويل</p>
+        <p class="trust-line-thin">✓ ضمان استرداد · ✓ دفع فودافون كاش أو إنستاباي</p>
       </div>
       
 
@@ -1774,8 +1798,8 @@ body.detail-open .book-detail .chips{display:flex!important;flex-wrap:wrap;gap:8
   <!-- ================= PICK YOUR OWN BUNDLE ================= -->
   <div class="cart-bar" id="cartBar" hidden>
         <div class="cart-bar-in">
-          <p class="cart-bar-txt"><strong id="cartBarN">0</strong> <span id="cartBarUnit">كتب</span><span class="dot">·</span><strong id="cartBarTotal">0</strong> جنيه</p>
-          <a class="cart-bar-btn" id="cartBarGo" href="#pick">كمّل ←</a>
+          <p class="cart-bar-txt">مختار <strong id="cartBarN">0</strong> <span id="cartBarUnit">كتب</span><span class="dot">·</span><strong id="cartBarTotal">0</strong> جنيه</p>
+          <a class="cart-bar-btn" id="cartBarGo" href="#order">كمّل الطلب ←</a>
         </div>
       </div>
 
@@ -1784,7 +1808,7 @@ body.detail-open .book-detail .chips{display:flex!important;flex-wrap:wrap;gap:8
       <header class="section-head reveal">
         <p class="eyebrow">بندل على مزاجك</p>
         <h2>اختار كتبك، والسعر بيتحدد لوحده</h2>
-        <p class="section-sub">علّم على اللي يعجبك من الـ12 كتاب. كتاب واحد <span data-price="single">60</span> جنيه من غير خصم، كتابين <strong>18%</strong>، تلاتة <strong>23%</strong>، وأربعة وأكتر <strong>27%</strong> — الخصم بيتحسب على مجموع أسعار اللي اختارته، والملفات كلها بتيجي على واتساب مرة واحدة.</p>
+        <p class="section-sub">علّم على اللي يعجبك من الـ12 كتاب — السعر والخصم بيتحسبوا لوحدهم على مجموع اللي اختارته.</p>
         <ol class="steps" aria-label="خطوات الطلب">
           <li class="on"><span>١</span>اختار الكتب</li>
           <li><span>٢</span>حوّل المبلغ</li>
@@ -1937,8 +1961,7 @@ body.detail-open .book-detail .chips{display:flex!important;flex-wrap:wrap;gap:8
       <div class="order-card reveal">
         <p class="order-trust">إحنا مش بنشوف محفظتك — بنراجع صورة التحويل بس. ولو الملف مش فتح معاك، بنبعتهولك تاني أو نرجّعلك فلوسك.</p>
         <div class="pay-box">
-          <button class="btn btn-gold pay-reveal" id="payReveal" type="button">أظهر بيانات التحويل</button>
-          <div class="pay-details" id="payDetails" hidden></div>
+          <div class="pay-details" id="payDetails"></div>
         <div class="pay-steps" aria-label="خطوات الدفع">
           <div class="pay-step">
             <span class="pay-step-ico" aria-hidden="true">
@@ -2111,11 +2134,11 @@ body.detail-open .book-detail .chips{display:flex!important;flex-wrap:wrap;gap:8
         <p class="eyebrow">إزاي تطلب</p>
         <h2>أربع خطوات، خمس دقايق</h2>
       </header>
-      <ol class="steps reveal">
+      <ol class="how-steps reveal">
         <li class="step">
           <span class="step-dot">1</span>
           <h3>اختار الكتاب</h3>
-          <p>كتاب واحد بـ<span data-price="single">60</span>. وكل ما تاخد أكتر الخصم بيزيد: كتابين <strong>18%</strong>، تلاتة <strong>23%</strong>، وأربعة وأكتر <strong>27%</strong> — الخصم بيتحسب على مجموع أسعار الكتب اللي اختارتها.</p>
+          <p>كتاب واحد بـ<span data-price="single">60</span>، وكل ما تاخد أكتر الخصم بيزيد — الخصم بيتحسب على مجموع أسعار الكتب اللي اختارتها.</p>
         </li>
         <li class="step">
           <span class="step-dot">2</span>

@@ -370,6 +370,8 @@ export default function startPage() {
   });
 
   /* ---------- شريط السلة الثابت + حالة «مضاف» ---------- */
+  try { if (window.self !== window.top) document.body.classList.add('is-embedded'); } catch (e) { document.body.classList.add('is-embedded'); }
+
   var cartBar = document.getElementById('cartBar');
   var cartBarN = document.getElementById('cartBarN');
   var cartBarTotal = document.getElementById('cartBarTotal');
@@ -665,9 +667,9 @@ export default function startPage() {
       if (lad) {
         var p1 = itemPrice('single');
         lad.textContent = 'كتاب ' + p1 +
-          ' · كتابين ' + pickPrice(p1 * 2, 2) + ' (−' + Math.round(pickDiscount(2) * 100) + '٪)' +
-          ' · ٣ كتب ' + pickPrice(p1 * 3, 3) + ' (−' + Math.round(pickDiscount(3) * 100) + '٪)' +
-          ' · ٤ وأكتر −' + Math.round(pickDiscount(4) * 100) + '٪';
+          ' · كتابين ' + pickPrice(p1 * 2, 2) +
+          ' · ٣ كتب ' + pickPrice(p1 * 3, 3) +
+          ' · ٤+ خصم ' + Math.round(pickDiscount(4) * 100) + '٪';
       }
       var orderWa = document.getElementById('orderWa');
       if (orderWa) {
@@ -797,6 +799,46 @@ export default function startPage() {
     var CLD_CLOUD = 'f0cljrxw';
     var CLD_PRESET = 'hekaya_transfer';
     var ORDER_ENDPOINT = 'https://formspree.io/f/maejagvo';
+    var APPS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyNteNo-QzuBtksaO3mp6gvHwtD96eQvJePNxq2nmrzdYzMz939I7rKsRUbd0PJEiFc/exec';
+    var ORDER_STORE = 'hekaya-orders-v1';
+    function orderStoreRead() {
+      try { var raw = localStorage.getItem(ORDER_STORE); var a = JSON.parse(raw || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+    }
+    function orderStoreSave(rec) {
+      try {
+        var a = orderStoreRead().filter(function (o) { return o && o.ref !== rec.ref; });
+        a.unshift(rec);
+        localStorage.setItem(ORDER_STORE, JSON.stringify(a.slice(0, 20)));
+        return true;
+      } catch (e) { return false; }
+    }
+    function orderStoreMarkSent(ref) {
+      try {
+        var a = orderStoreRead();
+        for (var i = 0; i < a.length; i++) if (a[i].ref === ref) a[i].sent = true;
+        localStorage.setItem(ORDER_STORE, JSON.stringify(a));
+      } catch (e) {}
+    }
+    function postJson(url, payload, asText, ms) {
+      var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, ms || 10000) : null;
+      var opts = {
+        method: 'POST',
+        headers: asText ? { 'Content-Type': 'text/plain;charset=utf-8' } : { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      };
+      if (ctrl) opts.signal = ctrl.signal;
+      return fetch(url, opts).then(function (res) {
+        if (timer) clearTimeout(timer);
+        if (!res.ok) throw new Error('http ' + res.status);
+        return res.text().then(function (t) {
+          var j = null;
+          try { j = JSON.parse(t); } catch (e) {}
+          if (j && j.ok === false) throw new Error('not ok');
+          return j || { ok: true };
+        });
+      }, function (err) { if (timer) clearTimeout(timer); throw err; });
+    }
     var MAX_BYTES = 5 * 1024 * 1024;
     var PAY = { vodafone: '01008462144', instapay: 'khalednada55@instapay' };
 
@@ -870,6 +912,7 @@ export default function startPage() {
       payDetails.appendChild(note);
       payDetails.setAttribute('data-ready', '1');
     }
+    payRender();
     if (payReveal && payDetails) {
       payReveal.addEventListener('click', function () {
         payRender();
@@ -898,7 +941,7 @@ export default function startPage() {
     }
     function orderWaLink(st, ref) {
       var msg = 'أهلاً حكاية وشطارة 👋\n';
-      if (ref) msg += 'عايز أدفع طلب رقم ' + ref + '.\n' + orderBooksLine(st) + '\nالإجمالي: ' + st.total + ' جنيه\nهبعت سكرين التحويل.';
+      if (ref) msg += 'طلب رقم ' + ref + '\n' + orderBooksLine(st) + '\nالإجمالي: ' + st.total + ' جنيه\nابعتلنا الصورة على واتساب وهنكمّل طلبك.';
       else msg += 'عايز أطلب كتب تلوين.\n' + (st.n ? orderBooksLine(st) + '\nالإجمالي: ' + st.total + ' جنيه\n' : '') + 'ممكن أدفع إزاي؟';
       return 'https://wa.me/' + CONFIG.phone + '?text=' + encodeURIComponent(msg);
     }
@@ -1002,25 +1045,26 @@ export default function startPage() {
       uploadTransfer(file, ref)
         .then(function (url) {
           setBtn('بنبعت الطلب...');
-          return fetch(ORDER_ENDPOINT, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify({
-              _subject: 'طلب جديد ' + ref + ' — ' + st.total + ' جنيه',
-              order_ref: ref,
-              name: name,
-              email: email,
-              phone: phone || '(مفيش)',
-              books_count: st.n,
-              books: st.names.join(' | '),
-              total: st.total + ' جنيه',
-              transfer_url: url,
-              page: location.href
-            })
-          }).then(function (res) {
-            if (!res.ok) throw new Error('http ' + res.status);
-            return res.json().catch(function () { return {}; });
-          });
+          var payload = {
+            _subject: 'طلب جديد ' + ref + ' — ' + st.total + ' جنيه',
+            order_ref: ref,
+            name: name,
+            email: email,
+            phone: phone || '(مفيش)',
+            books_count: st.n,
+            books: st.names.join(' | '),
+            total: st.total,
+            transfer_url: url,
+            source: 'page',
+            page: location.href,
+            date: new Date().toISOString()
+          };
+          orderStoreSave({ ref: ref, ts: Date.now(), name: name, email: email, phone: phone || '', books: st.names.join(' | '), total: st.total, transfer_url: url, sent: false });
+          return postJson(APPS_ENDPOINT, payload, true, 10000)
+            .then(function (r) { orderStoreMarkSent(ref); return r; }, function () {
+              return postJson(ORDER_ENDPOINT, payload, false, 10000)
+                .then(function (r) { orderStoreMarkSent(ref); return r; });
+            });
         })
         .then(function () {
           orderSent = true;
@@ -1054,6 +1098,16 @@ export default function startPage() {
         });
     }
 
+    (function retryUnsent() {
+      var a = orderStoreRead();
+      a.filter(function (o) { return o && o.sent === false; }).slice(0, 3).forEach(function (o) {
+        postJson(APPS_ENDPOINT, {order_ref: o.ref, name: o.name, email: o.email, phone: o.phone, books: o.books, total: o.total, transfer_url: o.transfer_url, source: 'retry', date: new Date(o.ts).toISOString()}, true, 12000)
+          .then(function () { orderStoreMarkSent(o.ref); }, function () {
+            return postJson(ORDER_ENDPOINT, {order_ref: o.ref, name: o.name, email: o.email, phone: o.phone, books: o.books, total: o.total, transfer_url: o.transfer_url, _subject: 'طلب (إعادة إرسال) ' + o.ref}, false, 12000)
+              .then(function () { orderStoreMarkSent(o.ref); }, function () {});
+          });
+      });
+    })();
     orderForm.addEventListener('submit', orderSend);
     if (oSubmit) oSubmit.addEventListener('click', orderSend);
 
