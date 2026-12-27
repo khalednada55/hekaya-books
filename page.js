@@ -1005,11 +1005,22 @@ export default function startPage() {
         if (oFileHint) oFileHint.textContent = 'الملف المختار: ' + (f.name || 'صورة') + ' — ' + sizeTxt;
       });
     }
+    function orderRandomId(len) {
+      var abc = 'abcdefghijklmnopqrstuvwxyz0123456789', out = '';
+      var buf = new Uint8Array(len);
+      if (window.crypto && window.crypto.getRandomValues) {
+        window.crypto.getRandomValues(buf);
+        for (var i = 0; i < len; i++) out += abc[buf[i] % abc.length];
+      } else {
+        for (var j = 0; j < len; j++) out += abc[Math.floor(Math.random() * abc.length)];
+      }
+      return out;
+    }
     function uploadTransfer(file, ref) {
       var fd = new FormData();
       fd.append('file', file);
       fd.append('upload_preset', CLD_PRESET);
-      fd.append('public_id', 'hekaya-' + ref + '-' + Date.now());
+      fd.append('public_id', orderRandomId(24));
       return fetch('https://api.cloudinary.com/v1_1/' + CLD_CLOUD + '/auto/upload', { method: 'POST', body: fd })
         .then(function (res) {
           if (!res.ok) throw new Error('upload ' + res.status);
