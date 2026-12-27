@@ -55,88 +55,88 @@ export default function startPage() {
   /* ---------- Drawer ---------- */
   var PREVIEWS = {
     'letters-ar-60': [
-      { alt: 'صفحة من كتاب الحروف العربي', src: 'inside/letters-ar-60-1.jpg' },
-      { alt: 'صفحة من كتاب الحروف العربي', src: 'inside/letters-ar-60-2.jpg' },
-      { alt: 'صفحة من كتاب الحروف العربي', src: 'inside/letters-ar-60-3.jpg' },
-      { alt: 'صفحة من كتاب الحروف العربي', src: 'inside/letters-ar-60-4.jpg' },
-      { alt: 'صفحة من كتاب الحروف العربي', src: 'inside/letters-ar-60-5.jpg' },
+      { alt: 'صفحة من كتاب الحروف العربي', src: 'inside/letters-ar-60-1.webp' },
+      { alt: 'صفحة من كتاب الحروف العربي', src: 'inside/letters-ar-60-2.webp' },
+      { alt: 'صفحة من كتاب الحروف العربي', src: 'inside/letters-ar-60-3.webp' },
+      { alt: 'صفحة من كتاب الحروف العربي', src: 'inside/letters-ar-60-4.webp' },
+      { alt: 'صفحة من كتاب الحروف العربي', src: 'inside/letters-ar-60-5.webp' },
     ],
     'math-ar': [
-      { alt: 'صفحة من كتاب الحساب', src: 'inside/math-ar-1.jpg' },
-      { alt: 'صفحة من كتاب الحساب', src: 'inside/math-ar-2.jpg' },
-      { alt: 'صفحة من كتاب الحساب', src: 'inside/math-ar-3.jpg' },
-      { alt: 'صفحة من كتاب الحساب', src: 'inside/math-ar-4.jpg' },
-      { alt: 'صفحة من كتاب الحساب', src: 'inside/math-ar-5.jpg' },
+      { alt: 'صفحة من كتاب الحساب', src: 'inside/math-ar-1.webp' },
+      { alt: 'صفحة من كتاب الحساب', src: 'inside/math-ar-2.webp' },
+      { alt: 'صفحة من كتاب الحساب', src: 'inside/math-ar-3.webp' },
+      { alt: 'صفحة من كتاب الحساب', src: 'inside/math-ar-4.webp' },
+      { alt: 'صفحة من كتاب الحساب', src: 'inside/math-ar-5.webp' },
     ],
     'numbers-ar': [
-      { alt: 'صفحة من كتاب الأرقام', src: 'inside/numbers-ar-1.jpg' },
-      { alt: 'صفحة من كتاب الأرقام', src: 'inside/numbers-ar-2.jpg' },
-      { alt: 'صفحة من كتاب الأرقام', src: 'inside/numbers-ar-3.jpg' },
-      { alt: 'صفحة من كتاب الأرقام', src: 'inside/numbers-ar-4.jpg' },
-      { alt: 'صفحة من كتاب الأرقام', src: 'inside/numbers-ar-5.jpg' },
+      { alt: 'صفحة من كتاب الأرقام', src: 'inside/numbers-ar-1.webp' },
+      { alt: 'صفحة من كتاب الأرقام', src: 'inside/numbers-ar-2.webp' },
+      { alt: 'صفحة من كتاب الأرقام', src: 'inside/numbers-ar-3.webp' },
+      { alt: 'صفحة من كتاب الأرقام', src: 'inside/numbers-ar-4.webp' },
+      { alt: 'صفحة من كتاب الأرقام', src: 'inside/numbers-ar-5.webp' },
     ],
     'colors-ar': [
-      { alt: 'صفحة من كتاب الألوان', src: 'inside/colors-ar-1.jpg' },
-      { alt: 'صفحة من كتاب الألوان', src: 'inside/colors-ar-2.jpg' },
-      { alt: 'صفحة من كتاب الألوان', src: 'inside/colors-ar-3.jpg' },
-      { alt: 'صفحة من كتاب الألوان', src: 'inside/colors-ar-4.jpg' },
-      { alt: 'صفحة من كتاب الألوان', src: 'inside/colors-ar-5.jpg' },
+      { alt: 'صفحة من كتاب الألوان', src: 'inside/colors-ar-1.webp' },
+      { alt: 'صفحة من كتاب الألوان', src: 'inside/colors-ar-2.webp' },
+      { alt: 'صفحة من كتاب الألوان', src: 'inside/colors-ar-3.webp' },
+      { alt: 'صفحة من كتاب الألوان', src: 'inside/colors-ar-4.webp' },
+      { alt: 'صفحة من كتاب الألوان', src: 'inside/colors-ar-5.webp' },
     ],
     'shapes-ar': [
-      { alt: 'صفحة من كتاب الأشكال', src: 'inside/shapes-ar-1.jpg' },
-      { alt: 'صفحة من كتاب الأشكال', src: 'inside/shapes-ar-2.jpg' },
-      { alt: 'صفحة من كتاب الأشكال', src: 'inside/shapes-ar-3.jpg' },
-      { alt: 'صفحة من كتاب الأشكال', src: 'inside/shapes-ar-4.jpg' },
-      { alt: 'صفحة من كتاب الأشكال', src: 'inside/shapes-ar-5.jpg' },
+      { alt: 'صفحة من كتاب الأشكال', src: 'inside/shapes-ar-1.webp' },
+      { alt: 'صفحة من كتاب الأشكال', src: 'inside/shapes-ar-2.webp' },
+      { alt: 'صفحة من كتاب الأشكال', src: 'inside/shapes-ar-3.webp' },
+      { alt: 'صفحة من كتاب الأشكال', src: 'inside/shapes-ar-4.webp' },
+      { alt: 'صفحة من كتاب الأشكال', src: 'inside/shapes-ar-5.webp' },
     ],
     'fruits-ar': [
-      { alt: 'صفحة من كتاب الفواكه', src: 'inside/fruits-ar-1.jpg' },
-      { alt: 'صفحة من كتاب الفواكه', src: 'inside/fruits-ar-2.jpg' },
-      { alt: 'صفحة من كتاب الفواكه', src: 'inside/fruits-ar-3.jpg' },
-      { alt: 'صفحة من كتاب الفواكه', src: 'inside/fruits-ar-4.jpg' },
-      { alt: 'صفحة من كتاب الفواكه', src: 'inside/fruits-ar-5.jpg' },
+      { alt: 'صفحة من كتاب الفواكه', src: 'inside/fruits-ar-1.webp' },
+      { alt: 'صفحة من كتاب الفواكه', src: 'inside/fruits-ar-2.webp' },
+      { alt: 'صفحة من كتاب الفواكه', src: 'inside/fruits-ar-3.webp' },
+      { alt: 'صفحة من كتاب الفواكه', src: 'inside/fruits-ar-4.webp' },
+      { alt: 'صفحة من كتاب الفواكه', src: 'inside/fruits-ar-5.webp' },
     ],
     'veg-ar': [
-      { alt: 'صفحة من كتاب الخضروات', src: 'inside/veg-ar-1.jpg' },
-      { alt: 'صفحة من كتاب الخضروات', src: 'inside/veg-ar-2.jpg' },
-      { alt: 'صفحة من كتاب الخضروات', src: 'inside/veg-ar-3.jpg' },
-      { alt: 'صفحة من كتاب الخضروات', src: 'inside/veg-ar-4.jpg' },
-      { alt: 'صفحة من كتاب الخضروات', src: 'inside/veg-ar-5.jpg' },
+      { alt: 'صفحة من كتاب الخضروات', src: 'inside/veg-ar-1.webp' },
+      { alt: 'صفحة من كتاب الخضروات', src: 'inside/veg-ar-2.webp' },
+      { alt: 'صفحة من كتاب الخضروات', src: 'inside/veg-ar-3.webp' },
+      { alt: 'صفحة من كتاب الخضروات', src: 'inside/veg-ar-4.webp' },
+      { alt: 'صفحة من كتاب الخضروات', src: 'inside/veg-ar-5.webp' },
     ],
     'animals-ar': [
-      { alt: 'صفحة من كتاب الحيوانات', src: 'inside/animals-ar-1.jpg' },
-      { alt: 'صفحة من كتاب الحيوانات', src: 'inside/animals-ar-2.jpg' },
-      { alt: 'صفحة من كتاب الحيوانات', src: 'inside/animals-ar-3.jpg' },
-      { alt: 'صفحة من كتاب الحيوانات', src: 'inside/animals-ar-4.jpg' },
-      { alt: 'صفحة من كتاب الحيوانات', src: 'inside/animals-ar-5.jpg' },
+      { alt: 'صفحة من كتاب الحيوانات', src: 'inside/animals-ar-1.webp' },
+      { alt: 'صفحة من كتاب الحيوانات', src: 'inside/animals-ar-2.webp' },
+      { alt: 'صفحة من كتاب الحيوانات', src: 'inside/animals-ar-3.webp' },
+      { alt: 'صفحة من كتاب الحيوانات', src: 'inside/animals-ar-4.webp' },
+      { alt: 'صفحة من كتاب الحيوانات', src: 'inside/animals-ar-5.webp' },
     ],
     'activities-ar': [
-      { alt: 'صفحة من كتاب الأنشطة', src: 'inside/activities-ar-1.jpg' },
-      { alt: 'صفحة من كتاب الأنشطة', src: 'inside/activities-ar-2.jpg' },
-      { alt: 'صفحة من كتاب الأنشطة', src: 'inside/activities-ar-3.jpg' },
-      { alt: 'صفحة من كتاب الأنشطة', src: 'inside/activities-ar-4.jpg' },
-      { alt: 'صفحة من كتاب الأنشطة', src: 'inside/activities-ar-5.jpg' },
+      { alt: 'صفحة من كتاب الأنشطة', src: 'inside/activities-ar-1.webp' },
+      { alt: 'صفحة من كتاب الأنشطة', src: 'inside/activities-ar-2.webp' },
+      { alt: 'صفحة من كتاب الأنشطة', src: 'inside/activities-ar-3.webp' },
+      { alt: 'صفحة من كتاب الأنشطة', src: 'inside/activities-ar-4.webp' },
+      { alt: 'صفحة من كتاب الأنشطة', src: 'inside/activities-ar-5.webp' },
     ],
     'letters-en': [
-      { alt: 'صفحة من كتاب الحروف الإنجليزي', src: 'inside/letters-en-1.jpg' },
-      { alt: 'صفحة من كتاب الحروف الإنجليزي', src: 'inside/letters-en-2.jpg' },
-      { alt: 'صفحة من كتاب الحروف الإنجليزي', src: 'inside/letters-en-3.jpg' },
-      { alt: 'صفحة من كتاب الحروف الإنجليزي', src: 'inside/letters-en-4.jpg' },
-      { alt: 'صفحة من كتاب الحروف الإنجليزي', src: 'inside/letters-en-5.jpg' },
+      { alt: 'صفحة من كتاب الحروف الإنجليزي', src: 'inside/letters-en-1.webp' },
+      { alt: 'صفحة من كتاب الحروف الإنجليزي', src: 'inside/letters-en-2.webp' },
+      { alt: 'صفحة من كتاب الحروف الإنجليزي', src: 'inside/letters-en-3.webp' },
+      { alt: 'صفحة من كتاب الحروف الإنجليزي', src: 'inside/letters-en-4.webp' },
+      { alt: 'صفحة من كتاب الحروف الإنجليزي', src: 'inside/letters-en-5.webp' },
     ],
     'animals-en': [
-      { alt: 'صفحة من كتاب الحيوانات الإنجليزي', src: 'inside/animals-en-1.jpg' },
-      { alt: 'صفحة من كتاب الحيوانات الإنجليزي', src: 'inside/animals-en-2.jpg' },
-      { alt: 'صفحة من كتاب الحيوانات الإنجليزي', src: 'inside/animals-en-3.jpg' },
-      { alt: 'صفحة من كتاب الحيوانات الإنجليزي', src: 'inside/animals-en-4.jpg' },
-      { alt: 'صفحة من كتاب الحيوانات الإنجليزي', src: 'inside/animals-en-5.jpg' },
+      { alt: 'صفحة من كتاب الحيوانات الإنجليزي', src: 'inside/animals-en-1.webp' },
+      { alt: 'صفحة من كتاب الحيوانات الإنجليزي', src: 'inside/animals-en-2.webp' },
+      { alt: 'صفحة من كتاب الحيوانات الإنجليزي', src: 'inside/animals-en-3.webp' },
+      { alt: 'صفحة من كتاب الحيوانات الإنجليزي', src: 'inside/animals-en-4.webp' },
+      { alt: 'صفحة من كتاب الحيوانات الإنجليزي', src: 'inside/animals-en-5.webp' },
     ],
     'numbers-en': [
-      { alt: 'صفحة من كتاب الأرقام الإنجليزي', src: 'inside/numbers-en-1.jpg' },
-      { alt: 'صفحة من كتاب الأرقام الإنجليزي', src: 'inside/numbers-en-2.jpg' },
-      { alt: 'صفحة من كتاب الأرقام الإنجليزي', src: 'inside/numbers-en-3.jpg' },
-      { alt: 'صفحة من كتاب الأرقام الإنجليزي', src: 'inside/numbers-en-4.jpg' },
-      { alt: 'صفحة من كتاب الأرقام الإنجليزي', src: 'inside/numbers-en-5.jpg' },
+      { alt: 'صفحة من كتاب الأرقام الإنجليزي', src: 'inside/numbers-en-1.webp' },
+      { alt: 'صفحة من كتاب الأرقام الإنجليزي', src: 'inside/numbers-en-2.webp' },
+      { alt: 'صفحة من كتاب الأرقام الإنجليزي', src: 'inside/numbers-en-3.webp' },
+      { alt: 'صفحة من كتاب الأرقام الإنجليزي', src: 'inside/numbers-en-4.webp' },
+      { alt: 'صفحة من كتاب الأرقام الإنجليزي', src: 'inside/numbers-en-5.webp' },
     ],
   };
 
@@ -453,12 +453,20 @@ export default function startPage() {
       } catch (err) {}
     }
   }
+  function revealVisible() {
+    var rs = document.querySelectorAll('.reveal');
+    for (var i = 0; i < rs.length; i++) {
+      if (rs[i].offsetParent !== null) rs[i].classList.add('is-in');
+    }
+  }
+  window.addEventListener('load', function () { setTimeout(revealVisible, 60); });
   function setTab(name) {
     document.body.classList.remove('tab-books', 'tab-order', 'tab-done');
     document.body.classList.add('tab-' + name);
     for (var i = 0; i < TABS.length; i++) TABS[i].classList.toggle('is-on', TABS[i].getAttribute('data-tab') === name);
     tabSave(name);
     window.scrollTo(0, 0);
+    revealVisible();
   }
   window.hekayaSetTab = setTab;
   for (var ti = 0; ti < TABS.length; ti++) {
@@ -501,6 +509,15 @@ export default function startPage() {
       panel.style.height = open ? '0px' : panel.scrollHeight + 'px';
     });
   });
+
+  /* ---------- أسئلة سريعة: واحد مفتوح في المرة ---------- */
+  var mfItems = document.querySelectorAll('.mf-item');
+  for (var mi = 0; mi < mfItems.length; mi++) {
+    mfItems[mi].addEventListener('toggle', function () {
+      if (!this.open) return;
+      for (var k = 0; k < mfItems.length; k++) if (mfItems[k] !== this) mfItems[k].open = false;
+    });
+  }
 
   /* ---------- Copy button ---------- */
   function copyText(text) {
@@ -647,7 +664,18 @@ export default function startPage() {
       var lad = document.getElementById('pickLadder');
       if (lad) {
         var p1 = itemPrice('single');
-        lad.textContent = 'كتاب ' + p1 + ' · كتابين ' + pickPrice(p1 * 2, 2) + ' · ٣ كتب ' + pickPrice(p1 * 3, 3) + ' · ٤ وأكتر خصم ' + Math.round(pickDiscount(4) * 100) + '٪';
+        lad.textContent = 'كتاب ' + p1 +
+          ' · كتابين ' + pickPrice(p1 * 2, 2) + ' (−' + Math.round(pickDiscount(2) * 100) + '٪)' +
+          ' · ٣ كتب ' + pickPrice(p1 * 3, 3) + ' (−' + Math.round(pickDiscount(3) * 100) + '٪)' +
+          ' · ٤ وأكتر −' + Math.round(pickDiscount(4) * 100) + '٪';
+      }
+      var orderWa = document.getElementById('orderWa');
+      if (orderWa) {
+        orderWa.hidden = n === 0;
+        if (n > 0) {
+          var waMsg = 'أهلاً حكاية وشطارة 👋\nعايز أطلب ' + n + unit + ':\n' + chosen.map(function (b) { return '• ' + b.getAttribute('data-name'); }).join('\n') + '\nالإجمالي: ' + total + ' جنيه';
+          orderWa.href = 'https://wa.me/' + CONFIG.phone + '?text=' + encodeURIComponent(waMsg);
+        }
       }
       var live = document.getElementById('pickMiniLive');
       if (live) {
@@ -987,7 +1015,7 @@ export default function startPage() {
               books: st.names.join(' | '),
               total: st.total + ' جنيه',
               transfer_url: url,
-              page: 'https://khalednada55.github.io/hekaya-books/'
+              page: location.href
             })
           }).then(function (res) {
             if (!res.ok) throw new Error('http ' + res.status);
@@ -996,6 +1024,12 @@ export default function startPage() {
         })
         .then(function () {
           orderSent = true;
+          var doneWa = document.getElementById('doneWa');
+          if (doneWa) {
+            var st2 = orderState();
+            var dMsg = 'أهلاً حكاية وشطارة 👋\nطلب رقم ' + ref + '\n' + st2.names.map(function (nm) { return '• ' + nm; }).join('\n') + '\nالإجمالي: ' + st2.total + ' جنيه\nالاسم: ' + name;
+            doneWa.href = 'https://wa.me/' + CONFIG.phone + '?text=' + encodeURIComponent(dMsg);
+          }
           if (window.hekayaSetTab) window.hekayaSetTab('done');
           if (oNum) oNum.textContent = ref;
           if (oEmailShow) oEmailShow.textContent = email;
