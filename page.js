@@ -841,7 +841,7 @@ export default function startPage() {
       }, function (err) { if (timer) clearTimeout(timer); throw err; });
     }
     var MAX_BYTES = 5 * 1024 * 1024;
-    var PAY = { vodafone: '01008462144', instapay: 'khalednada55@instapay' };
+    var PAY = { vodafone: '01008462144', instapay: '01008462144' };
 
     var oName = document.getElementById('oName');
     var oEmail = document.getElementById('oEmail');
@@ -869,7 +869,7 @@ export default function startPage() {
     function payRender() {
       if (!payDetails || payDetails.getAttribute('data-ready') === '1') return;
       payDetails.textContent = '';
-      var rows = [['فودافون كاش أو إنستاباي — نفس الرقم', PAY.vodafone]];
+      var rows = [['إنستاباي (حساب) · فودافون كاش (محفظة) — نفس الرقم', PAY.vodafone]];
       rows.forEach(function (r) {
         var row = document.createElement('div');
         row.className = 'pay-row';
