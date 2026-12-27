@@ -1077,6 +1077,8 @@ export default function startPage() {
           }
           if (window.hekayaSetTab) window.hekayaSetTab('done');
           if (oNum) oNum.textContent = ref;
+          var oEmpty = document.getElementById('orderEmpty');
+          if (oEmpty) oEmpty.hidden = true;
           if (oEmailShow) oEmailShow.textContent = email;
           if (oFail) oFail.hidden = true;
           orderForm.hidden = true;

@@ -310,6 +310,8 @@ body.tab-done #done{display:block!important}
 .section[id],section[id]{scroll-margin-top:86px}
 
 /* ===== شريط سفلي ثابت ===== */
+.order-empty{text-align:center;padding:22px 16px}
+.order-empty p{margin:0 0 14px;font-family:var(--body);font-size:14px;line-height:1.7;color:var(--muted)}
 .cart-bar{position:fixed!important;inset-inline:0;left:0;right:0;bottom:0;z-index:80;margin:0!important;border-radius:0!important;padding:10px 14px calc(10px + env(safe-area-inset-bottom))!important;background:rgba(24,36,79,.98)}
 body.has-cart{padding-bottom:88px}
 body.detail-open{padding-bottom:0}
@@ -2261,7 +2263,12 @@ body.detail-open .book-detail .chips{display:flex!important;flex-wrap:wrap;gap:8
 
 <section id="done" class="section done" hidden>
     <div class="wrap">
-      <div class="order-card" id="doneCard"></div>
+      <div class="order-card" id="doneCard">
+        <div class="order-empty" id="orderEmpty">
+          <p>لسه مفيش طلب اتبعت من هنا. اختار كتبك وهنحسبلك السعر لوحده.</p>
+          <a class="btn btn-primary" href="#pick">اختار كتبك</a>
+        </div>
+      </div>
     </div>
   </section>
 
