@@ -26,7 +26,7 @@ export default function startPage() {
   };
 
   var CONFIG = {
-    phone: '201008462144',          // 20 + رقم خالد، من غير +
+    phone: '201008462144',          // 20 + رقم الواتساب، من غير +
     items: {
       'letters-ar-60': { name: 'كتاب الحروف العربي — تلوين وكتابة (80 صفحة)', price: 'single' },
       'animals-ar': { name: 'كتاب الحيوانات العربي — 60 حيوان (80 صفحة)', price: 'single' },
