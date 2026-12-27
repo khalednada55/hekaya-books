@@ -630,6 +630,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .book-actions{display:flex;gap:8px;flex-wrap:wrap}
 @media (min-width:760px){.book-grid{grid-template-columns:1fr 1fr}}
 /* ---------- مقاسات الويب الكبيرة: شبكة كتب أوسع + عرض مقروء ---------- */
+/* ---------- الغلاف بنسبة الصورة الأصلية (520×733) على كل المقاسات، من غير قص ---------- */
+.book .cover-img{aspect-ratio:520 / 733!important;max-height:none!important;height:auto!important;
+  background-size:contain;background-position:center;background-repeat:no-repeat;background-color:#fff}
+.book .cover-img>img{object-fit:contain;object-position:center}
 @media (min-width:1080px){
   .book-grid{grid-template-columns:repeat(3,1fr)!important}
   .book.book--featured{grid-column:1/-1}
@@ -2356,6 +2360,6 @@ body.lb-open{overflow:hidden}
     <button class="btn btn-gold js-add" id="detailBarAdd" type="button" data-add="">اشتري</button>
   </div>
 </div>
-<script type="module">import startPage from "./page.js?v=80v"; import "./lightbox.js?v=2"; startPage();</script>
+<script type="module">import startPage from "./page.js?v=81v"; import "./lightbox.js?v=2"; startPage();</script>
 </body>
 </html>
