@@ -388,7 +388,7 @@ export default function startPage() {
       var btn = cards[i].querySelector('.js-add');
       var on = !!(window.hekayaPick && window.hekayaPick.has(key));
       if (on) cards[i].classList.add('in-cart'); else cards[i].classList.remove('in-cart');
-      if (btn) btn.textContent = on ? '✓ مضاف' : 'اشتري';
+      if (btn) btn.textContent = on ? '✓ مضاف' : 'أضف';
     }
     if (cartBar) {
       var show = st.n > 0 && !document.body.classList.contains('detail-open');
@@ -397,6 +397,8 @@ export default function startPage() {
       if (cartBarN) cartBarN.textContent = String(st.n);
       if (cartBarTotal) cartBarTotal.textContent = String(st.total);
       if (cartBarUnit) cartBarUnit.textContent = st.n >= 11 ? 'كتاب' : 'كتب';
+      var tabN = document.getElementById('tabN');
+      if (tabN) tabN.textContent = '(' + st.n + ')';
     }
     if (detailBar && detailBarAdd && currentBook) {
       var added = !!(window.hekayaPick && window.hekayaPick.has(currentBook));
@@ -406,6 +408,10 @@ export default function startPage() {
   }
   window.hekayaSyncCart = syncCart;
   if (window.hekayaPick) window.hekayaPick.onChange(syncCart);
+  var cartGo = document.getElementById('cartBarGo');
+  if (cartGo) cartGo.addEventListener('click', function (e) {
+    if (window.hekayaSetTab) { e.preventDefault(); window.hekayaSetTab('order'); }
+  });
 
   document.addEventListener('click', function (e) {
     var btn = e.target && e.target.closest ? e.target.closest('.js-add') : null;
@@ -424,6 +430,44 @@ export default function startPage() {
     }
     syncCart();
   });
+
+
+  /* ---------- تبويبات: الكتب / الطلب / تم ---------- */
+  var TABS = document.querySelectorAll('.tabs .tab');
+  var TAB_KEY = 'hekaya-tab-v1';
+  function tabLoad() {
+    var v = null;
+    try { v = localStorage.getItem(TAB_KEY); } catch (err) {}
+    if (!v) { try { var o = JSON.parse(window.name || '{}'); if (o && o.tab) v = o.tab; } catch (err) {} }
+    return (v === 'order' || v === 'done' || v === 'books') ? v : 'books';
+  }
+  function tabSave(name) {
+    var ok = false;
+    try { localStorage.setItem(TAB_KEY, name); ok = true; } catch (err) {}
+    if (!ok) {
+      try {
+        var cur = {};
+        try { cur = JSON.parse(window.name || '{}') || {}; } catch (e2) { cur = {}; }
+        cur.tab = name;
+        window.name = JSON.stringify(cur);
+      } catch (err) {}
+    }
+  }
+  function setTab(name) {
+    document.body.classList.remove('tab-books', 'tab-order', 'tab-done');
+    document.body.classList.add('tab-' + name);
+    for (var i = 0; i < TABS.length; i++) TABS[i].classList.toggle('is-on', TABS[i].getAttribute('data-tab') === name);
+    tabSave(name);
+    window.scrollTo(0, 0);
+  }
+  window.hekayaSetTab = setTab;
+  for (var ti = 0; ti < TABS.length; ti++) {
+    TABS[ti].addEventListener('click', function () { setTab(this.getAttribute('data-tab')); });
+  }
+  var doneHost = document.getElementById('doneCard');
+  var orderDoneEl = document.getElementById('orderDone');
+  if (doneHost && orderDoneEl) doneHost.appendChild(orderDoneEl);
+  setTab(tabLoad());
 
   /* ---------- Accordion ---------- */
   var insideSec = document.getElementById('inside');
@@ -528,7 +572,7 @@ export default function startPage() {
       var raw = null;
       try { raw = localStorage.getItem(PICK_KEY); } catch (err) {}
       if (!raw) {
-        try { if (window.name && window.name.indexOf(NAME_TAG) === 0) raw = window.name.slice(NAME_TAG.length); } catch (err) {}
+        try { var o = JSON.parse(window.name || '{}'); if (o && o.pick) raw = JSON.stringify(o.pick); } catch (err) {}
       }
       try { var arr = JSON.parse(raw || '[]'); return Array.isArray(arr) ? arr : []; } catch (err) { return []; }
     }
@@ -537,7 +581,14 @@ export default function startPage() {
       var json = JSON.stringify(keys);
       var ok = false;
       try { localStorage.setItem(PICK_KEY, json); ok = true; } catch (err) {}
-      if (!ok) { try { window.name = NAME_TAG + json; } catch (err) {} }
+      if (!ok) {
+        try {
+          var cur = {};
+          try { cur = JSON.parse(window.name || '{}') || {}; } catch (e2) { cur = {}; }
+          cur.pick = keys;
+          window.name = JSON.stringify(cur);
+        } catch (err) {}
+      }
     }
     var savedPick = pickLoad();
     if (savedPick.length) {
@@ -593,6 +644,16 @@ export default function startPage() {
           : (n === 1 ? 'اطلب الكتاب على واتساب' : 'اطلب ' + n + unit + ' على واتساب');
       }
       pickSave();
+      var lad = document.getElementById('pickLadder');
+      if (lad) {
+        var p1 = itemPrice('single');
+        lad.textContent = 'كتاب ' + p1 + ' · كتابين ' + pickPrice(p1 * 2, 2) + ' · ٣ كتب ' + pickPrice(p1 * 3, 3) + ' · ٤ وأكتر خصم ' + Math.round(pickDiscount(4) * 100) + '٪';
+      }
+      var live = document.getElementById('pickMiniLive');
+      if (live) {
+        if (n === 0) live.textContent = 'لسه مختارتش — اضغط «أضف» على أي كتاب';
+        else live.textContent = 'مختار ' + n + unit + ' · ' + total + ' جنيه' + (saving > 0 ? ' · وفّرت ' + saving + ' جنيه' : '');
+      }
     }
     var pickSubs = [];
     function pickStateNow() {
@@ -935,6 +996,7 @@ export default function startPage() {
         })
         .then(function () {
           orderSent = true;
+          if (window.hekayaSetTab) window.hekayaSetTab('done');
           if (oNum) oNum.textContent = ref;
           if (oEmailShow) oEmailShow.textContent = email;
           if (oFail) oFail.hidden = true;

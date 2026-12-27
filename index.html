@@ -194,6 +194,91 @@ input,textarea,select,.field input,.order-form input,.order-form textarea{border
 
 .pay-val{font-family:var(--head);font-size:22px;letter-spacing:.5px;color:var(--navy)}
 .pay-hint{margin:6px 0 0;font-size:13.5px;font-weight:800;color:var(--green)}
+
+/* ===== تبويبات الصفحة ===== */
+.tabs{display:flex;gap:8px;padding:10px 14px;background:var(--cream);border-bottom:1px solid rgba(24,36,79,.10);position:relative;z-index:6}
+.tab{flex:1;appearance:none;border:2px solid rgba(24,36,79,.14);background:#fff;color:var(--muted);font-family:var(--head);font-size:15px;font-weight:800;border-radius:999px;padding:11px 8px;cursor:pointer;transition:all .15s ease}
+.tab.is-on{background:var(--navy);border-color:var(--navy);color:#fff}
+.tab-n{font-size:13px;opacity:.85}
+.tab.is-on .tab-n{color:var(--gold)}
+/* تبويب واحد ظاهر */
+body.tab-books #order,body.tab-books #done,body.tab-books #pick,body.tab-books #buy,body.tab-books #inside,body.tab-books #sample,body.tab-books #faq,body.tab-books .cta-band,body.tab-books #how{display:none!important}
+body.tab-order .hero,body.tab-order .strip,body.tab-order #books,body.tab-order #done,body.tab-order #pick,body.tab-order #buy,body.tab-order #inside,body.tab-order #sample,body.tab-order #faq,body.tab-order .cta-band{display:none!important}
+body.tab-done .hero,body.tab-done .strip,body.tab-done #books,body.tab-done #order,body.tab-done #how,body.tab-done #pick,body.tab-done #buy,body.tab-done #inside,body.tab-done #sample,body.tab-done #faq,body.tab-done .cta-band{display:none!important}
+#pick,#buy,#inside,#sample,#faq,.cta-band{display:none!important}
+body.tab-done #done{display:block!important}
+/* هيرو وكروت أقصر */
+.hero{padding:14px 0 18px}
+.hero-cards{display:none}
+.book{padding:8px 8px 10px;border-radius:22px}
+.cover-img{aspect-ratio:4/5;max-height:190px}
+.book-body h3{font-size:12.5px;line-height:1.3;margin:6px 0 4px}
+.book-foot{flex-direction:row;align-items:center;justify-content:space-between;gap:6px;padding-top:4px}
+.book .price strong{font-size:15px}
+.book-actions{display:flex;gap:6px;align-items:center}
+.book .btn{width:auto;padding:8px 12px;font-size:12.5px;border-radius:999px}
+.book .js-details{font-size:11px;padding:6px 8px}
+.trust-card{padding:12px 14px;border-radius:20px;margin:12px 0 4px}
+.trust-badge{display:none}
+.trust-line{font-size:13px;margin:0 0 4px;line-height:1.6}
+.trust-line.trust-dim{font-size:12px}
+.trust-links{margin-top:8px;gap:6px}
+.trust-links a{padding:6px 12px;font-size:12px}
+.how{padding-top:10px}
+
+/* شبكة ٣ في الصف على الموبايل */
+.book-grid{grid-template-columns:repeat(3,1fr)!important;gap:8px}
+.book--featured{grid-column:auto!important;display:block!important}
+.book{padding:6px 6px 8px!important;border-radius:18px!important}
+.cover-img{max-height:120px!important;border-radius:14px!important}
+.book-body{padding:6px 0 0!important}
+.book-body h3{font-size:10.5px!important;line-height:1.25!important;margin:4px 0 2px!important;min-height:0}
+.book-foot{flex-direction:column!important;align-items:stretch!important;gap:4px!important}
+.book .price strong{font-size:13px!important}
+.book .price small{font-size:9px!important}
+.book .btn{width:100%!important;padding:7px 4px!important;font-size:11.5px!important}
+.book .js-details{font-size:10px!important;padding:4px 2px!important;background:transparent!important;border:0!important;color:var(--muted)!important}
+.hero{padding:8px 0 10px!important}
+.hero h1{font-size:26px!important;line-height:1.25!important}
+.hero p{font-size:14px!important}
+
+.hero-facts{display:none!important}
+.hero-actions .btn-secondary{display:none!important}
+.hero h1{font-size:24px!important}
+
+/* ===== تبويب الكتب: كتب على طول ===== */
+.hero{display:none!important}
+.books-line{margin:4px 0 10px;font-size:14px;font-weight:800;color:var(--navy);text-align:center}
+.books-guarantee{margin:12px 0 0;font-size:12px;line-height:1.6;color:var(--muted);text-align:center}
+#books{padding-top:6px}
+
+.strip{display:none!important}
+
+.mini-head{padding:6px 0 10px;text-align:center;border-bottom:1px solid rgba(24,36,79,.08);margin-bottom:10px}
+.mini-title{margin:0 0 2px;font-family:var(--head);font-size:17px;font-weight:800;color:var(--navy)}
+.books-line{margin:0;font-size:13.5px;font-weight:700;color:var(--ink)}
+.trust-line-thin{margin:6px 0 0;font-size:11.5px;color:var(--green);font-weight:700;line-height:1.6}
+
+.pick-mini{margin:14px 0 0;background:var(--cream);border:2px solid rgba(247,194,68,.55);border-radius:22px;padding:10px 12px;text-align:center}
+.pick-mini-ladder{margin:0;font-size:12px;font-weight:800;color:var(--navy);line-height:1.7}
+.pick-mini-live{margin:4px 0 0;font-size:12.5px;font-weight:800;color:var(--green)}
+
+/* شبكة كتابين في الصف */
+.book-grid{grid-template-columns:repeat(2,1fr)!important;gap:12px!important}
+.book{padding:8px 8px 10px!important;border-radius:22px!important;position:relative}
+.cover-img{max-height:200px!important;border-radius:16px!important}
+.book-body h3{font-size:13px!important;line-height:1.3!important;margin:6px 0 4px!important}
+.book-foot{flex-direction:column!important;align-items:stretch!important;gap:6px!important}
+.book .price strong{font-size:16px!important}
+.book .price small{font-size:10px!important}
+.book .btn{width:100%!important;padding:9px 6px!important;font-size:13px!important}
+.book .js-details{font-size:11px!important;padding:5px 4px!important;background:transparent!important;border:0!important;color:var(--muted)!important}
+.book.in-cart::after{content:"✓";position:absolute;top:14px;left:14px;width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px -4px rgba(0,0,0,.4)}
+
+.book-grid{gap:10px!important}
+.cover-img{max-height:172px!important}
+.book-body h3{font-size:12.5px!important}
+.book .btn{padding:8px 6px!important}
 </style>
 <style>/* حكاية وشطارة — صفحة الكتب */
 :root{
@@ -1140,11 +1225,15 @@ body.detail-open .book-detail .chips{display:flex!important;flex-wrap:wrap;gap:8
       <a href="#how">إزاي تطلب</a>
       <a href="#faq">أسئلة</a>
     </nav>
-    <a class="btn btn-ghost header-cta" href="#pick">
-      <span class="wa-dot" aria-hidden="true"></span> اطلب على واتساب
-    </a>
+    
   </div>
 </header>
+  <nav class="tabs" id="tabs" aria-label="أقسام الصفحة">
+    <button class="tab is-on" type="button" data-tab="books">الكتب</button>
+    <button class="tab" type="button" data-tab="order">الطلب <span class="tab-n" id="tabN">(0)</span></button>
+    <button class="tab" type="button" data-tab="done">تم</button>
+  </nav>
+
 
 <main id="top">
 
@@ -1153,13 +1242,7 @@ body.detail-open .book-detail .chips{display:flex!important;flex-wrap:wrap;gap:8
     <div class="hero-glow" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="pill"><span class="pill-dot" aria-hidden="true"></span> ملفات PDF للطباعة في البيت</p>
-        <h1>كتب تلوين <span class="hl">بتعلّم</span> الحروف والحيوانات</h1>
-        <p class="lede">
-          12 كتاب بالعربي والإنجليزي: الحروف والأرقام والألوان والأشكال والفواكه والخضروات والحيوانات، وكتاب أنشطة 150 صفحة، وكتاب حساب 90 صفحة.
-          الطفل يلوّن، ويعرف شكل الحرف، ويكتبه على سطر منقّط.
-          ملفات PDF مقاس A4 من 80 لـ150 صفحة — نسخة ألوان للموبايل والتابلت، ونسخة أبيض وأسود تطبعها في البيت بأرخص ورق.
-        </p>
+        <p class="hero-lede">12 كتاب تلوين وكتابة بالعربي والإنجليزي — ألوان للموبايل وأبيض وأسود للطباعة، من 60 جنيه.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#pick">
             اطلب على واتساب
@@ -1235,49 +1318,7 @@ body.detail-open .book-detail .chips{display:flex!important;flex-wrap:wrap;gap:8
   </section>
 
   <!-- ================= HOW TO BUY (before the cards) ================= -->
-  <section id="buy" class="section buy">
-    <div class="wrap">
-      <header class="section-head reveal">
-        <p class="eyebrow">قبل ما تختار</p>
-        <h2>إزاي تشتري</h2>
-        <p class="section-sub">أربع خطوات بسيطة. الدفع تحويل، مش أوتوماتيك.</p>
-      </header>
-      <ol class="buy-steps reveal">
-          <li class="buy-step">
-            <span class="buy-num">1</span>
-            <span class="buy-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5Z"/><path d="M13 4h5.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H13"/><path d="M7 8h1M7 12h1M16 8h1M16 12h1"/></svg></span>
-            <div class="buy-body">
-              <h3>اختار الكتب اللي عايزها</h3>
-              <p>علّم على اللي تحبه من الكتب، والسعر بيتحسب لوحده.</p>
-            </div>
-          </li>
-          <li class="buy-step">
-            <span class="buy-num">2</span>
-            <span class="buy-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M3 10.5h18"/><path d="M7 14.5h4"/></svg></span>
-            <div class="buy-body">
-              <h3>حوّل المبلغ</h3>
-              <p>فودافون كاش أو إنستاباي، ورقم الدفع بنبعتهولك في المحادثة.</p>
-            </div>
-          </li>
-          <li class="buy-step">
-            <span class="buy-num">3</span>
-            <span class="buy-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M10 17.5h4"/><path d="M9 8.5h6M9 11.5h4"/></svg></span>
-            <div class="buy-body">
-              <h3>ابعت سكرين التحويل على واتساب</h3>
-              <p>عشان نتأكد إن التحويل وصلك.</p>
-            </div>
-          </li>
-          <li class="buy-step">
-            <span class="buy-num">4</span>
-            <span class="buy-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 10.5 12 14.5l4-4"/><path d="M4.5 16.5v1.5A2 2 0 0 0 6.5 20h11a2 2 0 0 0 2-2v-1.5"/></svg></span>
-            <div class="buy-body">
-              <h3>نبعتلك الكتب</h3>
-              <p>أول ما نتأكد من التحويل، الملفات بتوصلك على واتساب.</p>
-            </div>
-          </li>
-      </ol>
-    </div>
-  </section>
+  
 
   <!-- ================= BOOKS ================= -->
 
@@ -1291,22 +1332,12 @@ body.detail-open .book-detail .chips{display:flex!important;flex-wrap:wrap;gap:8
 
   <section id="books" class="section books">
     <div class="wrap">
-      <header class="section-head reveal">
-        <p class="eyebrow">الكتب</p>
-        <h2>اختار اللي يناسبك</h2>
-        <p class="section-sub">12 كتاب بالعربي والإنجليزي، وكل كتاب بيوصلك نسختين: ألوان للموبايل والتابلت، وأبيض وأسود للطباعة.</p>
-      </header>
-      <div class="trust-card reveal">
-        <p class="trust-badge">ضمان الشراء</p>
-        <p class="trust-line">لو الملف مش فتح معاك، بنبعتهولك تاني أو نرجّعلك فلوسك.</p>
-        <p class="trust-line trust-dim">إحنا مش بنشوف محفظتك — بنراجع صورة التحويل بس.</p>
-        <nav class="trust-links" aria-label="حساباتنا">
-          <a href="https://www.tiktok.com/@hekaya_shatara" target="_blank" rel="noopener">تيك توك</a>
-          <a href="https://www.youtube.com/@hekaya_shatara" target="_blank" rel="noopener">يوتيوب</a>
-          <a href="https://www.instagram.com/hekaya.shatara" target="_blank" rel="noopener">إنستجرام</a>
-          <a href="mailto:hekaya.shatara@gmail.com">الإيميل</a>
-        </nav>
+      <div class="mini-head">
+        <p class="mini-title">حكاية وشطارة</p>
+        <p class="books-line">كتب تلوين وأنشطة عربية وإنجليزية — من ٦٠ جنيه</p>
+        <p class="trust-line-thin">✓ ضمان استرداد · ✓ تسليم في خلال ساعة · ✓ دفع فودافون كاش أو إنستاباي</p>
       </div>
+      
 
 
       <!-- ===== النسخة العربية ===== -->
@@ -1314,7 +1345,7 @@ body.detail-open .book-detail .chips{display:flex!important;flex-wrap:wrap;gap:8
         <div class="edition-head">
           <span class="edition-tag edition-tag--ar">عربي</span>
           <h3 class="edition-title">النسخة العربية</h3>
-          <p class="edition-sub">الحروف 80 صفحة، والأرقام من 0 لـ20، والألوان 12 لون، والأشكال 12 شكل، والفواكه 27 فاكهة، والخضروات 28 خضرة، والحيوانات 60 حيوان، وكتاب الأنشطة 150 صفحة، وكتاب الحساب 90 صفحة. كل كتاب بنسختين: ألوان وأبيض وأسود.</p>
+          
         </div>
 
         <div class="book-grid">
@@ -1599,14 +1630,7 @@ body.detail-open .book-detail .chips{display:flex!important;flex-wrap:wrap;gap:8
           </article>
         </div>
 
-        <div class="bundle-card">
-          <div class="bundle-text">
-            <p class="bundle-kicker">الأكثر طلبًا</p>
-            <h3>الكتابين مع بعض — <span class="bundle-price" data-price="pair">99</span> جنيه</h3>
-            <p>كتاب الحروف العربي — تلوين وكتابة (80 صفحة) + كتاب الحيوانات الإنجليزي (80 صفحة)، بدل <span data-price="pairList">120</span>. توفير <span data-price="pairSave">21</span> جنيه، والملفات كلها على واتساب مرة واحدة.</p>
-          </div>
-          <div class="bundle-cta"><a class="btn btn-primary" href="#pick">اختار من الكتب</a><p class="support-note">الملف بيوصلك على طول بعد الدفع. ولو حصلت أي مشكلة في التحميل، ابعتلنا وهنساعدك نوصّله.</p></div>
-        </div>
+        
       </div>
 
       <!-- ===== النسخة الإنجليزية ===== -->
@@ -1614,7 +1638,7 @@ body.detail-open .book-detail .chips{display:flex!important;flex-wrap:wrap;gap:8
         <div class="edition-head">
           <span class="edition-tag edition-tag--en">English · جديد</span>
           <h3 class="edition-title">النسخة الإنجليزية</h3>
-          <p class="edition-sub">الحرف والكلمة إنجليزي، والاسم العربي مكتوب صغير جنبه — عشان الطفل يتعلّم الاتنين مع بعض.</p>
+          
         </div>
 
         <div class="book-grid">
@@ -1709,16 +1733,14 @@ body.detail-open .book-detail .chips{display:flex!important;flex-wrap:wrap;gap:8
           </article>
         </div>
 
-        <div class="bundle-card">
-          <div class="bundle-text">
-            <p class="bundle-kicker">عرض النسخة الإنجليزية</p>
-            <h3>الكتابين الإنجليزيين مع بعض — <span class="bundle-price" data-price="pair">99</span> جنيه</h3>
-            <p>الحروف + الحيوانات (إنجليزي)، بدل <span data-price="pairList">120</span>. توفير <span data-price="pairSave">21</span> جنيه، والملفات كلها على واتساب مرة واحدة.</p>
-          </div>
-          <div class="bundle-cta"><a class="btn btn-primary" href="#pick">اختار من الكتب</a><p class="support-note">الملف بيوصلك على طول بعد الدفع. ولو حصلت أي مشكلة في التحميل، ابعتلنا وهنساعدك نوصّله.</p></div>
-        </div>
+        
       </div>
     </div>
+  <div class="pick-mini" id="pickMini">
+        <p class="pick-mini-ladder" id="pickLadder">كتاب ٦٠ · كتابين ٩٩ · ٣ كتب ١٤٤ · ٤ وأكتر خصم ٢٧٪</p>
+        <p class="pick-mini-live" id="pickMiniLive">لسه مختارتش — اضغط «أضف» على أي كتاب</p>
+      </div>
+      <p class="books-guarantee">ضمان: لو الملف مش فتح معاك، بنبعتهولك تاني أو نرجّعلك فلوسك.</p>
   </section>
 
   <!-- ================= PICK YOUR OWN BUNDLE ================= -->
@@ -2154,6 +2176,12 @@ body.detail-open .book-detail .chips{display:flex!important;flex-wrap:wrap;gap:8
 
 </main>
 
+<section id="done" class="section done" hidden>
+    <div class="wrap">
+      <div class="order-card" id="doneCard"></div>
+    </div>
+  </section>
+
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div class="footer-brand">
@@ -2189,9 +2217,6 @@ body.detail-open .book-detail .chips{display:flex!important;flex-wrap:wrap;gap:8
     <button class="btn btn-gold js-add" id="detailBarAdd" type="button" data-add="">اشتري</button>
   </div>
 </div>
-<script type="module">
-import startPage from './page.js';
-startPage();
-</script>
+<script type="module">import startPage from "./page.js"; startPage();</script>
 </body>
 </html>
