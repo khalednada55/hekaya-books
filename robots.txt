@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://khalednada55.github.io/hekaya-books/sitemap.xml
