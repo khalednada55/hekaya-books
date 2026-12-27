@@ -46,6 +46,8 @@ export default function startPage() {
     }
   };
 
+  try { window.hekayaPricing = PRICING; } catch (e) {}
+
   function pickDiscount(n) {
     if (n <= 1) return 0;
     if (PRICING.discount[n]) return PRICING.discount[n];
@@ -408,6 +410,12 @@ export default function startPage() {
       document.body.classList.toggle('has-cart', show);
       if (cartBarN) cartBarN.textContent = String(st.n);
       if (cartBarTotal) cartBarTotal.textContent = String(st.total);
+      var cartBarSave = document.getElementById('cartBarSave');
+      if (cartBarSave) {
+        if (st.n === 1) { cartBarSave.hidden = false; cartBarSave.textContent = 'زوّد كتاب تاني وخد خصم ١٨٪'; }
+        else if (st.saving > 0) { cartBarSave.hidden = false; cartBarSave.textContent = 'وفّرت ' + st.saving + ' جنيه'; }
+        else { cartBarSave.hidden = true; cartBarSave.textContent = ''; }
+      }
       if (cartBarUnit) cartBarUnit.textContent = st.n >= 11 ? 'كتاب' : 'كتب';
       var tabN = document.getElementById('tabN');
       if (tabN) tabN.textContent = '(' + st.n + ')';
@@ -703,9 +711,13 @@ export default function startPage() {
       var list = chosen.reduce(function (sum, b) {
         return sum + (itemPrice(b.getAttribute('data-pkey') || 'single') || 0);
       }, 0);
+      var total = n === 0 ? 0 : pickPrice(list, n);
       return {
         names: chosen.map(function (b) { return b.getAttribute('data-name'); }),
-        total: n === 0 ? 0 : pickPrice(list, n),
+        keys: chosen.map(function (b) { return b.value; }),
+        list: list,
+        saving: list - total,
+        total: total,
         n: n
       };
     }
@@ -970,7 +982,7 @@ export default function startPage() {
         if (!st.n) {
           var empty = document.createElement('li');
           empty.className = 'order-empty';
-          empty.textContent = 'لسه مختارتش كتب — علّم على اللي تحبه فوق.';
+          empty.innerHTML = 'لسه مختارتش كتب — <a href="#finder" class="js-go-finder">ساعدني أختار في ٣ ضغطات</a> أو علّم على اللي تحبه فوق.';
           oBooks.appendChild(empty);
         } else {
           st.names.forEach(function (name) {
@@ -982,6 +994,14 @@ export default function startPage() {
       }
       if (oTotal) oTotal.textContent = String(st.total);
       if (oSubmit) oSubmit.disabled = st.n === 0;
+      var steps = document.querySelectorAll('#order .steps li');
+      if (steps.length === 4) {
+        var hasFile = !!(oFile && oFile.files && oFile.files[0]);
+        steps[0].className = st.n > 0 ? 'done' : 'on';
+        steps[1].className = hasFile ? 'done' : 'on';
+        steps[2].className = hasFile ? 'done' : 'on';
+        steps[3].className = hasFile ? 'on' : '';
+      }
     }
     [oName, oEmail, oPhone].forEach(function (el) {
       if (!el) return;
@@ -1134,6 +1154,25 @@ export default function startPage() {
     })();
     orderForm.addEventListener('submit', orderSend);
     if (oSubmit) oSubmit.addEventListener('click', orderSend);
+
+    /* ---------- تعبئة بيانات آخر طلب + لينك «ساعدني أختار» ---------- */
+    (function prefillLast() {
+      try {
+        var last = orderStoreRead()[0];
+        if (!last) return;
+        if (oName && !oName.value && last.name) oName.value = last.name;
+        if (oEmail && !oEmail.value && last.email) oEmail.value = last.email;
+        if (oPhone && !oPhone.value && last.phone) oPhone.value = last.phone;
+      } catch (e) {}
+    })();
+    document.addEventListener('click', function (e) {
+      var go = e.target && e.target.closest ? e.target.closest('.js-go-finder') : null;
+      if (!go) return;
+      e.preventDefault();
+      if (window.hekayaSetTab) window.hekayaSetTab('books');
+      var f = document.getElementById('finder');
+      if (f && f.scrollIntoView) f.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    });
 
     if (window.hekayaPick) window.hekayaPick.onChange(orderRender);
     else orderRender();
