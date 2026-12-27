@@ -296,30 +296,53 @@
   window.hekayaLB = api;
 
   /* ---------- ربط الصور في الصفحة ---------- */
-  function imgList(container, sel) {
+  function srcOf(n) {
+    if (!n) return null;
+    var img = n.tagName === 'IMG' ? n : n.querySelector('img');
+    if (img) {
+      var u = img.currentSrc || img.src || '';
+      if (u && u.indexOf('data:') !== 0) return { src: u, alt: img.alt || n.getAttribute('aria-label') || '' };
+    }
+    var bg = '';
+    try { bg = getComputedStyle(n).backgroundImage || ''; } catch (e) { bg = ''; }
+    var m = bg.match(/url\("?([^")]+)"?\)/);
+    if (m && m[1].indexOf('data:') !== 0) return { src: m[1], alt: n.getAttribute('aria-label') || '' };
+    return null;
+  }
+
+  function collect(nodes) {
     var out = [];
-    var nodes = container.querySelectorAll(sel);
     for (var i = 0; i < nodes.length; i++) {
-      var n = nodes[i];
-      var src = n.currentSrc || n.src || '';
-      if (!src) continue;
-      out.push({ src: src, alt: n.alt || '', node: n });
+      var s = srcOf(nodes[i]);
+      if (s) out.push({ src: s.src, alt: s.alt, node: nodes[i] });
     }
     return out;
   }
 
-  function openFromImg(img) {
-    var grid = img.closest('.book-grid');
-    var insideGrid = img.closest('.inside-grid, .detail-inside, .gallery');
-    var container = insideGrid || grid || null;
-    if (container) {
-      var list = imgList(container, 'img');
-      var i = 0;
-      for (var k = 0; k < list.length; k++) if (list[k].node === img) { i = k; break; }
-      api.open(list, i);
-    } else {
-      api.open([{ src: img.currentSrc || img.src, alt: img.alt || '' }], 0);
+  function openFromNode(node) {
+    var grid = node.closest('.book-grid');
+    var inside = node.closest('.inside-grid');
+    var detail = node.closest('#detail, .detail-cover');
+    var list = null, target = node;
+
+    if (grid) list = collect(grid.querySelectorAll('.cover-img'));
+    else if (inside) list = collect(inside.querySelectorAll('img'));
+    else if (detail) list = collect(detail.querySelectorAll('img, .cover-img'));
+
+    if (!list || !list.length) {
+      var one = srcOf(node);
+      if (one) api.open([{ src: one.src, alt: one.alt }], 0);
+      return;
     }
+    var idx = 0, found = false;
+    for (var k = 0; k < list.length; k++) {
+      if (list[k].node === target || list[k].node.contains(target) || target.contains(list[k].node)) { idx = k; found = true; break; }
+    }
+    if (!found) {
+      var mine = srcOf(target);
+      if (mine) for (var j = 0; j < list.length; j++) if (list[j].src === mine.src) { idx = j; break; }
+    }
+    api.open(list, idx);
   }
 
   function svgSlide(card) {
@@ -344,7 +367,7 @@
       var cards = Array.prototype.slice.call(document.querySelectorAll('.pay-step'));
       var list = [];
       var idx = 0;
-      cards.forEach(function (c, i) {
+      cards.forEach(function (c) {
         var s = svgSlide(c);
         if (!s) return;
         if (c === pay) idx = list.length;
@@ -357,16 +380,18 @@
       return;
     }
 
-    var img = t.closest('img');
-    if (!img) return;
-    var r = img.getBoundingClientRect();
-    if (r.width < 90 || r.height < 90) return;           // أيقونات صغيرة تتساب
-    if (t.closest('.lb, .cart-bar, .site-footer')) return;
+    var node = t.closest('.cover-img') || t.closest('img');
+    if (!node) return;
+    if (t.closest('.lb, .cart-bar, .site-footer, .site-header')) return;
+    var r = node.getBoundingClientRect();
+    if (r.width < 90 || r.height < 90) return;              // أيقونات صغيرة تتساب
+    var s = srcOf(node);
+    if (!s) return;
     if (t.closest('.book-cover')) {
       // الغلاف بيفتح الصورة بدل التفاصيل — التفاصيل ليها زرارها
       e.preventDefault();
       e.stopPropagation();
     }
-    openFromImg(img);
+    openFromNode(node);
   }, true);
 })();
