@@ -165,7 +165,7 @@
       '<a class="btn btn-secondary" href="#books">شوف الكتب كلها</a>' +
       '<button class="btn btn-quiet" type="button" id="fdReset">ابدأ من الأول</button>' +
       '</div>';
-    html += '<p class="fd-note">الملفات بتوصلك على إيميلك خلال ساعة من تأكيد التحويل، ولو الملف مش فتح معاك نبعتهولك تاني أو نرجّعلك فلوسك.</p>';
+    html += '<p class="fd-note">الملفات بتوصلك على إيميلك خلال ساعة من تأكيد التحويل، ولو الملف مش فتح معاك بنبعتهولك تاني أو نرجّعلك فلوسك.</p>';
     result.innerHTML = html;
     result.hidden = false;
 
