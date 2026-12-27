@@ -926,7 +926,7 @@ export default function startPage() {
               books: st.names.join(' | '),
               total: st.total + ' جنيه',
               transfer_url: url,
-              page: 'https://files.instinct.com/99xsazm99yn8'
+              page: 'https://khalednada55.github.io/hekaya-books/'
             })
           }).then(function (res) {
             if (!res.ok) throw new Error('http ' + res.status);
