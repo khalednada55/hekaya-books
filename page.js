@@ -393,7 +393,7 @@ export default function startPage() {
       if (btn) btn.textContent = on ? '✓ مضاف' : 'أضف';
     }
     if (cartBar) {
-      var show = st.n > 0 && !document.body.classList.contains('detail-open');
+      var show = st.n > 0 && !document.body.classList.contains('detail-open') && !document.body.classList.contains('tab-done');
       cartBar.hidden = !show;
       document.body.classList.toggle('has-cart', show);
       if (cartBarN) cartBarN.textContent = String(st.n);
@@ -467,6 +467,7 @@ export default function startPage() {
     document.body.classList.add('tab-' + name);
     for (var i = 0; i < TABS.length; i++) TABS[i].classList.toggle('is-on', TABS[i].getAttribute('data-tab') === name);
     tabSave(name);
+    if (window.hekayaSyncCart) window.hekayaSyncCart();
     window.scrollTo(0, 0);
     revealVisible();
   }
